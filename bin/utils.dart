@@ -34,7 +34,7 @@ void saveStyles(Map<String, List<String>> iconsStylesMap, String fullName) {
 /// Checks if all the icons in the map has his five styles
 void checkStyles(Map<String, List<String>> iconsMap) {
   for (var iconStyles in iconsMap.entries) {
-    if (iconStyles.value.length < 5)
+    if (iconStyles.value.length < 5) {
       throw Exception(
         '''
 Icon [${iconStyles.key}] has missing styles
@@ -42,6 +42,7 @@ Found ${iconStyles.value}
 Should be ${['regular', 'fill', 'bold', 'thin', 'light']}
 ''',
       );
+    }
   }
 }
 
