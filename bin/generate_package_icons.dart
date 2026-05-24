@@ -39,6 +39,9 @@ void generateBaseClass(List icons) {
   final stylesEnum = Enum(
     (enumBuilder) => enumBuilder
       ..name = 'PhosphorIconsStyle'
+      ..docs.add(
+        '/// Available Phosphor icon styles.',
+      )
       ..values.addAll(
         styles.map(
           (style) => EnumValue((builder) => builder
@@ -55,6 +58,11 @@ void generateBaseClass(List icons) {
         '/// This class helps to access the icons of all the styles. Use the specific style class to access the icons of that style:',
         ...styles.map((style) => '/// - [${style.className}]'),
       ])
+      ..constructors.add(Constructor(
+        (constructorBuilder) => constructorBuilder
+          ..constant = true
+          ..docs.add('/// Creates a [PhosphorIcons] instance.'),
+      ))
       ..methods.addAll(methods);
   });
 
@@ -129,10 +137,16 @@ void generateStyleClass(List icons, {required StyleFileData style}) {
   final phosphorIconsClass = Class((classBuilder) => classBuilder
     ..abstract = false
     ..name = style.className
+    ..docs.add(
+      '/// Phosphor ${style.styleName.capitalize()} style icons.',
+    )
     ..fields.addAll(fields)
     ..annotations.add(CodeExpression(Code('staticIconProvider')))
-    ..constructors.add(Constructor(
-        (constructorBuilder) => constructorBuilder..constant = true)));
+    ..constructors.add(Constructor((constructorBuilder) => constructorBuilder
+      ..constant = true
+      ..docs.add(
+        '/// Creates a [${style.className}] instance.',
+      ))));
 
   final phosphorLib = Library(
     (libraryBuilder) => libraryBuilder

@@ -17,6 +17,9 @@ import 'package:phosphor_flutter/src/phosphor_icons_duotone.dart';
 /// - [PhosphorIconsFill]
 /// - [PhosphorIconsDuotone]
 class PhosphorIcons {
+  /// Creates a [PhosphorIcons] instance.
+  const PhosphorIcons();
+
   /// regular: ![acorn](https://raw.githubusercontent.com/phosphor-icons/core/main/assets/regular/acorn.svg)
   /// thin: ![acorn](https://raw.githubusercontent.com/phosphor-icons/core/main/assets/thin/acorn.svg)
   /// light: ![acorn](https://raw.githubusercontent.com/phosphor-icons/core/main/assets/light/acorn.svg)
@@ -36306,6 +36309,7 @@ class PhosphorIcons {
   }
 }
 
+/// Available Phosphor icon styles.
 enum PhosphorIconsStyle {
   /// Regular Icons
   regular,
