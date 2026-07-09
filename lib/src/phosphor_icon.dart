@@ -74,7 +74,7 @@ class PhosphorIcon extends StatelessWidget {
   final Color? duotoneSecondaryColor;
 
   IconData _toIconData(PhosphorIconData data) {
-    return IconData(
+    return const IconData(
       data.codePoint,
       fontFamily: data.fontFamily,
       fontPackage: 'phosphor_flutter',
