@@ -1,13 +1,21 @@
 library phosphor_flutter;
 
+import 'package:flutter/widgets.dart';
+
 /// Identifies a Phosphor icon by its code point and font style.
 ///
-/// Use [PhosphorIcon] to render icons of this type.
+/// Due to Flutter's IconData being a final class, PhosphorIconData cannot
+/// extend it. Use the `.iconData` getter for seamless Icon widget compatibility.
+///
+/// **Quick Usage:**
+/// ```dart
+/// Icon(PhosphorIconsRegular.heart.iconData)
+/// Icon(PhosphorIcons.heart().iconData)
+/// ```
+///
+/// For duotone icons, use [PhosphorIcon] widget for proper two-layer rendering.
 class PhosphorIconData {
   /// Creates a Phosphor icon identifier.
-  ///
-  /// The [codePoint] is the Unicode code point in the Phosphor icon font.
-  /// The [style] determines which font family is used (e.g. 'Regular', 'Bold').
   const PhosphorIconData(this.codePoint, String style)
       : fontFamily = 'Phosphor$style';
 
@@ -16,26 +24,38 @@ class PhosphorIconData {
 
   /// The font family name (e.g. "PhosphorRegular", "PhosphorBold").
   final String fontFamily;
+
+  /// Converts to Flutter's IconData for use with Icon widget.
+  ///
+  /// This is the primary way to use Phosphor icons with Flutter's standard widgets.
+  IconData get iconData => IconData(
+        codePoint,
+        fontFamily: fontFamily,
+        fontPackage: 'phosphor_flutter',
+        matchTextDirection: true,
+      );
+  
+  /// Short alias for iconData getter (for convenience).
+  /// 
+  /// Usage: `Icon(PhosphorIconsRegular.heart.i)`
+  IconData get i => iconData;
 }
 
 /// A single-layer Phosphor icon.
-///
-/// Used for all non-duotone icon styles: regular, thin, light, bold, and fill.
 class PhosphorFlatIconData extends PhosphorIconData {
   /// Creates a flat (single-layer) Phosphor icon.
-  const PhosphorFlatIconData(int codePoint, String style)
-      : super(codePoint, style);
+  const PhosphorFlatIconData(int codePoint, String style) : super(codePoint, style);
 }
 
 /// A two-layer Phosphor duotone icon.
 ///
-/// Duotone icons consist of a foreground layer and a secondary background
-/// layer rendered at reduced opacity. Use [PhosphorIcon] to render these.
+/// **Must use [PhosphorIcon] widget** to render both layers properly.
 class PhosphorDuotoneIconData extends PhosphorIconData {
   /// Creates a duotone Phosphor icon with a [secondary] background layer.
   const PhosphorDuotoneIconData(int codePoint, this.secondary)
       : super(codePoint, 'Duotone');
 
-  /// The background layer icon rendered underneath the foreground.
+  /// The background layer icon.
   final PhosphorIconData secondary;
 }
+

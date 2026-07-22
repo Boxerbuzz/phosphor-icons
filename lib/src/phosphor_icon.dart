@@ -1,5 +1,3 @@
-// ignore_for_file: non_const_argument_for_const_parameter
-
 library phosphor_flutter;
 
 import 'package:flutter/widgets.dart';
@@ -73,19 +71,8 @@ class PhosphorIcon extends StatelessWidget {
   /// Color override for the secondary (background) layer for duotone icons.
   final Color? duotoneSecondaryColor;
 
-  IconData _toIconData(PhosphorIconData data) {
-    return const IconData(
-      data.codePoint,
-      fontFamily: data.fontFamily,
-      fontPackage: 'phosphor_flutter',
-      matchTextDirection: true,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final primaryIconData = _toIconData(icon);
-
     if (icon is PhosphorDuotoneIconData) {
       final duotoneIcon = icon as PhosphorDuotoneIconData;
       return Stack(
@@ -94,7 +81,7 @@ class PhosphorIcon extends StatelessWidget {
           Opacity(
             opacity: duotoneSecondaryOpacity,
             child: Icon(
-              _toIconData(duotoneIcon.secondary),
+              duotoneIcon.secondary.iconData,
               size: size,
               fill: fill,
               weight: weight,
@@ -107,7 +94,7 @@ class PhosphorIcon extends StatelessWidget {
             ),
           ),
           Icon(
-            primaryIconData,
+            icon.iconData,
             size: size,
             fill: fill,
             weight: weight,
@@ -122,7 +109,7 @@ class PhosphorIcon extends StatelessWidget {
       );
     }
     return Icon(
-      primaryIconData,
+      icon.iconData,
       size: size,
       fill: fill,
       weight: weight,
